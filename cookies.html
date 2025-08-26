@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CookieKu - Kue Cookies Lezat dan Homemade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fef6e4;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #f3a683;
+            color: white;
+            border-radius: 15px;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2rem;
+        }
+        .hero {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .hero img {
+            max-width: 100%;
+            border-radius: 15px;
+        }
+        .menu-section {
+            margin: 50px 0;
+        }
+        .menu-section h2 {
+            text-align: center;
+            color: #f3a683;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .menu-card-content {
+            padding: 20px;
+        }
+        .menu-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .menu-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .menu-card .price {
+            font-weight: bold;
+            color: #f3a683;
+            font-size: 1.2rem;
+        }
+        .promo {
+            background-color: #fcd5ce;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .promo h2 {
+            color: #e76f51;
+            margin-bottom: 15px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #e76f51;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #c46045;
+        }
+        .contact {
+            background-color: #333;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .contact h2 {
+            margin-bottom: 15px;
+        }
+        .contact p {
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍪 CookieKu</h1>
+            <p>Kue Cookies Lezat dan Homemade</p>
+        </header>
+
+        <section class="hero">
+            <img src="https://via.placeholder.com/1000x400?text=Fresh+Homemade+Cookies" alt="Cookies Banner">
+        </section>
+
+        <section class="menu-section">
+            <h2>Varian Cookies Kami</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://via.placeholder.com/300x200?text=Chocolate+Chip" alt="Chocolate Chip">
+                    <div class="menu-card-content">
+                        <h3>Chocolate Chip</h3>
+                        <p>Kukus lembut dengan cokelat premium meleleh di mulut.</p>
+                        <div class="price">Rp 35.000</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://via.placeholder.com/300x200?text=Oatmeal+Raisin" alt="Oatmeal Raisin">
+                    <div class="menu-card-content">
+                        <h3>Oatmeal Raisin</h3>
+                        <p>Sehat dan lezat dengan kismis manis dan oat renyah.</p>
+                        <div class="price">Rp 30.000</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://via.placeholder.com/300x200?text=Red+Velvet" alt="Red Velvet">
+                    <div class="menu-card-content">
+                        <h3>Red Velvet</h3>
+                        <p>Kelembutan red velvet dengan cream cheese filling.</p>
+                        <div class="price">Rp 40.000</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="promo">
+            <h2>Promo Spesial Minggu Ini!</h2>
+            <p>Beli 3 toples gratis 1 toples untuk semua varian cookies.</p>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20cookies%20dari%20CookieKu" class="cta-button">Pesan Sekarang via WhatsApp</a>
+        </section>
+
+        <section class="contact">
+            <h2>Hubungi Kami</h2>
+            <p>📱 WhatsApp: 0812-3456-7890</p>
+            <p>📍 Alamat: Jl. Kue Enak No. 25, Bandung</p>
+            <p>🕒 Jam Buka: 09.00 - 20.00 WIB</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 CookieKu. Dibuat dengan cinta dan keju.</p>
+        </footer>
+    </div>
+</body>
+</html>
