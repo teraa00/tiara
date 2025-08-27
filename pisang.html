@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pisang Crispy - Nikmatnya Kriuk Pisang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: #FFD700;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 36px;
+            color: #8B4513;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: #8B4513;
+            font-size: 28px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #FF8C00;
+        }
+        
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1603363844274-194f5d94b3ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #FFD700;
+            color: #8B4513;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid #FFD700;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: #FFD700;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 28px;
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .features {
+            background-color: #f0f0f0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 48px;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .menu-item:hover .menu-image img {
+            transform: scale(1.1);
+        }
+        
+        .menu-content {
+            padding: 20px;
+        }
+        
+        .menu-content h3 {
+            font-size: 20px;
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .menu-content p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .menu-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF8C00;
+        }
+        
+        .order-btn {
+            background-color: #FFD700;
+            color: #8B4513;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .order-btn:hover {
+            background-color: #FF8C00;
+            color: white;
+        }
+        
+        .testimonials {
+            background-color: #f0f0f0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-content p {
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: #8B4513;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #FFD700;
+            color: #8B4513;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .submit-btn:hover {
+            background-color: #FF8C00;
+            color: white;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        .footer-column p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #FFD700;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #FFD700;
+            color: #333;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .menu-price {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>Pisang Crispy</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Nikmatnya Kriuk Pisang Crispy</h2>
+            <p>Camilan tradisional dengan rasa modern yang menggugah selera</p>
+            <a href="#menu" class="btn">Pesan Sekarang</a>
+        </div>
+    </section>
+    
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Pisang Crispy Kami</h2>
+                <p>Mengenal lebih dekat pisang crispy buatan kami yang terbuat dari bahan-bahan pilihan</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Resep Turun-Temurun dengan Sentuhan Modern</h3>
+                    <p>Pisang Crispy kami dibuat dengan resep turun-temurun yang telah disempurnakan dengan sentuhan modern. Kami menggunakan pisang pilihan yang matang sempurna, dilapisi dengan adonan renyah spesial, dan digoreng dengan minyak berkualitas tinggi.</p>
+                    <p>Setiap gigitan pisang crispy kami memberikan kombinasi sempurna antara manisnya pisang dan renyahnya balutan adonan. Kami menjamin kelezatan dan kualitas terbaik untuk setiap produk yang kami hasilkan.</p>
+                    <a href="#menu" class="btn">Lihat Menu Kami</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1576675466969-38eeae4b41f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pisang Crispy">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keunggulan Pisang Crispy Kami</h2>
+                <p>Alasan mengapa pisang crispy kami menjadi pilihan terbaik</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Bahan Alami</h3>
+                    <p>Kami menggunakan pisang segar dan bahan-bahan alami tanpa pengawet, menjadikan pisang crispy kami sehat dan aman dikonsumsi.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Kualitas Terbaik</h3>
+                    <p>Dengan pengalaman lebih dari 10 tahun, kami selalu menjaga kualitas produk dari pemilihan bahan hingga proses pengemasan.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Pengiriman Cepat</h3>
+                    <p>Kami menyediakan layanan pengiriman cepat untuk memastikan pisang crispy sampai di tangan Anda dalam kondisi terbaik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="menu" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu Pisang Crispy Kami</h2>
+                <p>Pilihan varian pisang crispy lezat dengan berbagai rasa</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1576675466969-38eeae4b41f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pisang Crispy Original">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Pisang Crispy Original</h3>
+                        <p>Rasa klasik yang selalu menjadi favorit. Manisnya pisang dengan balutan crispy yang renyah.</p>
+                        <div class="menu-price">
+                            <span class="price">Rp 15.000</span>
+                            <button class="order-btn">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1603363844274-194f5d94b3ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pisang Crispy Coklat">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Pisang Crispy Coklat</h3>
+                        <p>Perpaduan sempurna antara pisang crispy dengan taburan coklat leleh yang menggoda.</p>
+                        <div class="menu-price">
+                            <span class="price">Rp 18.000</span>
+                            <button class="order-btn">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1526424382096-74a93e105682?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pisang Crispy Keju">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Pisang Crispy Keju</h3>
+                        <p>Kombinasi gurihnya keju parut dengan manisnya pisang crispy yang lezat.</p>
+                        <div class="menu-price">
+                            <span class="price">Rp 20.000</span>
+                            <button class="order-btn">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1588167056578-4b8e5c2e3b7d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pisang Crispy Green Tea">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Pisang Crispy Green Tea</h3>
+                        <p>Varian modern dengan sentuhan matcha yang memberikan rasa unik dan segar.</p>
+                        <div class="menu-price">
+                            <span class="price">Rp 22.000</span>
+                            <button class="order-btn">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="testimonials" class="testimonials section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Pelanggan Kami</h2>
+                <p>Testimoni dari pelanggan yang telah mencicipi pisang crispy kami</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Pisang Crispy terenak yang pernah saya coba! Renyah di luar, lembut di dalam, dan manisnya pas. Sudah jadi langganan saya setiap akhir pekan."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Pelanggan">
+                        </div>
+                        <div class="author-info">
+                            <h4>Siti Nurhaliza</h4>
+                            <p>Pelanggan Setia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Saya pesan untuk acara arisan di rumah, semua tamu suka! Varian coklatnya juara, recommended banget untuk yang punya acara."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Pelanggan">
+                        </div>
+                        <div class="author-info">
+                            <h4>Budi Santoso</h4>
+                            <p>Pelanggan Acara</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Pengiriman cepat dan packing rapi. Pisangnya masih hangat dan renyah sampai di rumah. Pasti akan pesan lagi!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Pelanggan">
+                        </div>
+                        <div class="author-info">
+                            <h4>Maya Putri</h4>
+                            <p>Pelanggan Online</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Pesan pisang crispy atau tanyakan informasi lebih lanjut</p>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Pesan</label>
+                    <textarea id="message" name="message" placeholder="Tuliskan pesanan atau pertanyaan Anda"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <p>Pisang Crispy adalah usaha kuliner yang menyediakan pisang crispy dengan berbagai varian rasa yang lezat dan berkualitas.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Kami</h3>
+                    <ul>
+                        <li><a href="#">Pisang Crispy Original</a></li>
+                        <li><a href="#">Pisang Crispy Coklat</a></li>
+                        <li><a href="#">Pisang Crispy Keju</a></li>
+                        <li><a href="#">Pisang Crispy Green Tea</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pisang Crispy No. 123, Jakarta</p>
+                    <p><i class="fas fa-phone"></i> +62 812-3456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@pisangcrispy.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Pisang Crispy. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if(name && email && phone) {
+                // Create success message
+                const successMessage = document.createElement('div');
+                successMessage.style.backgroundColor = '#4CAF50';
+                successMessage.style.color = 'white';
+                successMessage.style.padding = '15px';
+                successMessage.style.marginTop = '20px';
+                successMessage.style.borderRadius = '5px';
+                successMessage.style.textAlign = 'center';
+                successMessage.textContent = 'Terima kasih! Pesan Anda telah berhasil dikirim. Kami akan segera menghubungi Anda.';
+                
+                // Add success message after form
+                this.appendChild(successMessage);
+                
+                // Reset form
+                this.reset();
+                
+                // Remove success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 5000);
+            }
+        });
+        
+        // Order button functionality
+        document.querySelectorAll('.order-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const menuItem = this.closest('.menu-item');
+                const itemName = menuItem.querySelector('h3').textContent;
+                const itemPrice = menuItem.querySelector('.price').textContent;
+                
+                // Create order confirmation
+                const orderConfirmation = document.createElement('div');
+                orderConfirmation.style.position = 'fixed';
+                orderConfirmation.style.top = '0';
+                orderConfirmation.style.left = '0';
+                orderConfirmation.style.width = '100%';
+                orderConfirmation.style.height = '100%';
+                orderConfirmation.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+                orderConfirmation.style.display = 'flex';
+                orderConfirmation.style.justifyContent = 'center';
+                orderConfirmation.style.alignItems = 'center';
+                orderConfirmation.style.zIndex = '1000';
+                
+                const orderContent = document.createElement('div');
+                orderContent.style.backgroundColor = 'white';
+                orderContent.style.padding = '30px';
+                orderContent.style.borderRadius = '10px';
+                orderContent.style.maxWidth = '500px';
+                orderContent.style.width = '90%';
+                orderContent.style.textAlign = 'center';
+                
+                orderContent.innerHTML = `
+                    <h3 style="color: #8B4513; margin-bottom: 20px;">Pesanan Anda</h3>
+                    <p style="margin-bottom: 10px;"><strong>Menu:</strong> ${itemName}</p>
+                    <p style="margin-bottom: 20px;"><strong>Harga:</strong> ${itemPrice}</p>
+                    <p style="margin-bottom: 20px;">Silakan hubungi kami di +62 812-3456-7890 untuk menyelesaikan pemesanan.</p>
+                    <button id="closeOrder" style="background-color: #FFD700; color: #8B4513; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold;">Tutup</button>
+                `;
+                
+                orderConfirmation.appendChild(orderContent);
+                document.body.appendChild(orderConfirmation);
+                
+                // Close order confirmation
+                document.getElementById('closeOrder').addEventListener('click', function() {
+                    orderConfirmation.remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
